@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "local_machine_only",
+  "data_source": "synthetic example (not a real machine audit)",
+  "generated_at_utc": "2025-01-01T00:00:00+00:00",
+  "notice": "A wildcard bind is a review flag, not proof of a vulnerability or actual remote reachability. Firewall rules, routing, interface configuration and service policy can affect exposure.",
+  "summary": {
+    "listening_tcp_sockets": 4,
+    "wildcard_bind_review_flags": 2
+  },
+  "listeners": [
+    {
+      "protocol": "TCP",
+      "state": "LISTEN",
+      "ip_version": 4,
+      "local_address": "0.0.0.0",
+      "local_port": 8080,
+      "owning_pid": 1234,
+      "binding": "wildcard",
+      "review_flag": "WILDCARD_BIND"
+    },
+    {
+      "protocol": "TCP",
+      "state": "LISTEN",
+      "ip_version": 4,
+      "local_address": "127.0.0.1",
+      "local_port": 9000,
+      "owning_pid": 1111,
+      "binding": "loopback",
+      "review_flag": null
+    },
+    {
+      "protocol": "TCP",
+      "state": "LISTEN",
+      "ip_version": 4,
+      "local_address": "192.0.2.10",
+      "local_port": 5000,
+      "owning_pid": 2222,
+      "binding": "specific_address",
+      "review_flag": null
+    },
+    {
+      "protocol": "TCP",
+      "state": "LISTEN",
+      "ip_version": 6,
+      "local_address": "::",
+      "local_port": 8443,
+      "owning_pid": 4321,
+      "binding": "wildcard",
+      "review_flag": "WILDCARD_BIND"
+    }
+  ]
+}
